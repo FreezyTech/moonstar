@@ -1,8 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
+import Image from "next/image";
 import Link from "next/link";
-import ReservationModal from "../Pages/Rooms/ReservationModal";
+
+const ReservationModal = dynamic(() => import("../Pages/Rooms/ReservationModal"), {
+  ssr: false,
+  loading: () => null,
+});
 
 const Instagram = ({ size = 15 }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -36,23 +42,37 @@ const socials = [
 
 export default function Footer() {
   const [showReservation, setShowReservation] = useState(false);
+  const [showMap, setShowMap] = useState(false);
+
+  useEffect(() => {
+    const schedule = window.requestIdleCallback
+      ? window.requestIdleCallback(() => setShowMap(true))
+      : window.setTimeout(() => setShowMap(true), 500);
+
+    return () => {
+      if (window.cancelIdleCallback) {
+        window.cancelIdleCallback(schedule);
+      } else {
+        window.clearTimeout(schedule);
+      }
+    };
+  }, []);
+
   return (
     <footer className="bg-[#1a0202] text-white border-t border-white/8">
-      <div className="max-w-[1250px] mx-auto px-6 md:px-16 lg:px-24 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+      <div className="max-w-[1250px] mx-auto px-6 md:px-16 lg:px-24 py-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7">
 
           {/* Brand */}
           <div>
-            <div className="flex items-center gap-3 mb-5">
-              <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#d6aa55] bg-black/40 text-lg font-bold text-[#d6aa55]">
-                MS
-              </div>
+            <div className="flex items-center gap-3 mb-3">
+              <Image src="/images/logo/logo.png" alt="Moon Star Logo" width={110} height={110} className="rounded-full" />
               <div>
                 <p className="font-serif text-xl font-semibold tracking-[0.15em] text-white">MOON STAR</p>
                 <p className="text-[10px] tracking-[0.22em] text-[#d6aa55]">LUXURY STAY</p>
               </div>
             </div>
-            <p className="text-sm text-white/50 leading-7 mb-6">
+            <p className="text-xs text-white/50 leading-6 mb-4">
               Experience Moonstar Hotel in Nepal  where elegance, comfort, and timeless luxury come together
             </p>
             <div className="flex gap-3">
@@ -71,8 +91,8 @@ export default function Footer() {
 
           {/* Navigation */}
           <div>
-            <p className="text-[10px] uppercase tracking-[5px] text-[#d6aa55] font-bold mb-6">Explore</p>
-            <ul className="space-y-3">
+            <p className="text-[10px] uppercase tracking-[5px] text-[#d6aa55] font-bold mb-3">Explore</p>
+            <ul className="space-y-2">
               {navLinks.map((link) => (
                 <li key={link.name}>
                   <Link href={link.href}
@@ -92,39 +112,45 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <p className="text-[10px] uppercase tracking-[5px] text-[#d6aa55] font-bold mb-6">Contact</p>
-            <ul className="space-y-4 text-sm text-white/60 leading-6">
+            <p className="text-[10px] uppercase tracking-[5px] text-[#d6aa55] font-bold mb-3">Contact</p>
+            <ul className="space-y-2 text-xs text-white/60 leading-6">
               <li>📍 P97F+946 pahelo pul, Gokarneshwor 44600</li>
               <li>📞 +9779863318572</li>
               <li>✉️ reservation@moonstar.com</li>
               <li>🕐 Check-in: 2:00 PM &nbsp;|&nbsp; Check-out: 12:00 PM</li>
             </ul>
             <button onClick={() => setShowReservation(true)}
-              className="mt-7 inline-block rounded-full border border-[#d6aa55] px-6 py-2.5 text-xs font-semibold tracking-[0.15em] text-[#d6aa55] hover:bg-[#d6aa55] hover:text-white transition-all duration-300">
+              className="mt-4 inline-block rounded-full border border-[#d6aa55] px-5 py-2 text-xs font-semibold tracking-[0.15em] text-[#d6aa55] hover:bg-[#d6aa55] hover:text-white transition-all duration-300">
               RESERVE NOW
             </button>
           </div>
 
           {/* Mini Map */}
          <div>
-  <p className="text-[10px] uppercase tracking-[5px] text-[#d6aa55] font-bold mb-6">
+  <p className="text-[10px] uppercase tracking-[5px] text-[#d6aa55] font-bold mb-3">
     Find Us
   </p>
 
-  <div className="rounded-xl overflow-hidden border border-white/10 h-[180px] relative">
-    <iframe
-      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7064.25043137189!2d85.37019747379382!3d27.713419925226678!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb1b0076d16fc1%3A0x4fd5a7a17bd62586!2sHotel%20Moon%20Star!5e0!3m2!1sen!2snp!4v1781815725699!5m2!1sen!2snp"
-      width="100%"
-      height="100%"
-      style={{
-        border: 0,
-        filter: "invert(90%) hue-rotate(180deg) saturate(0.7)",
-      }}
-      allowFullScreen
-      loading="lazy"
-      referrerPolicy="no-referrer-when-downgrade"
-      title="Hotel Moon Star Location"
-    />
+  <div className="rounded-xl overflow-hidden border border-white/10 h-[130px] relative">
+    {showMap ? (
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7064.25043137189!2d85.37019747379382!3d27.713419925226678!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb1b0076d16fc1%3A0x4fd5a7a17bd62586!2sHotel%20Moon%20Star!5e0!3m2!1sen!2snp!4v1781815725699!5m2!1sen!2snp"
+        width="100%"
+        height="100%"
+        style={{
+          border: 0,
+          filter: "invert(90%) hue-rotate(180deg) saturate(0.7)",
+        }}
+        allowFullScreen
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+        title="Hotel Moon Star Location"
+      />
+    ) : (
+      <div className="flex h-full w-full items-center justify-center bg-white/5 text-[10px] uppercase tracking-[3px] text-[#d6aa55]">
+        Loading map...
+      </div>
+    )}
   </div>
 
   <a
@@ -140,7 +166,7 @@ export default function Footer() {
       </div>
 
       {/* Bottom bar */}
-      <div className="border-t border-white/8 px-6 md:px-16 lg:px-24 py-5">
+      <div className="border-t border-white/8 px-6 md:px-16 lg:px-24 py-3">
         <div className="max-w-[1250px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-white/30 tracking-widest uppercase">
           <p>© {new Date().getFullYear()}  Hotel MoonStar . All rights reserved.</p>
           <div className="flex gap-6">

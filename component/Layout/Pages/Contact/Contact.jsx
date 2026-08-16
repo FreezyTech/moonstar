@@ -1,8 +1,8 @@
 "use client";
 
+import React from "react";
 import Image from "next/image";
 import { Map, Phone, Mail, Clock3, Wifi, Car, Coffee, UtensilsCrossed, Waves, Star } from "lucide-react";
-
 const Instagram = ({ size = 16, className }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
     <rect width="20" height="20" x="2" y="2" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
@@ -18,9 +18,7 @@ const Twitter = ({ size = 16, fill, className }) => (
     <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.7 5.5 4.4 9 4.5-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.7z" />
   </svg>
 );
-
 const inputCls = "w-full h-14 bg-white/5 border border-white/10 px-5 text-sm outline-none text-white placeholder:text-white rounded-lg focus:border-[#d99a58] transition-all duration-300";
-
 const InfoCard = ({ icon: Icon, label, children }) => (
   <div className="flex gap-4 items-start p-5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-[#d99a58]/50 hover:bg-white/[0.07] transition-all duration-300 group">
     <div className="p-2.5 rounded-lg bg-[#d99a58]/15 group-hover:bg-[#d99a58]/30 transition-colors shrink-0">
@@ -32,13 +30,11 @@ const InfoCard = ({ icon: Icon, label, children }) => (
     </div>
   </div>
 );
-
 const SocialBtn = ({ children }) => (
   <button className="p-3 rounded-full bg-white/5 border border-white/10 text-[#d99a58] hover:bg-[#d99a58] hover:text-[#1a0f08] hover:border-[#d99a58] transition-all duration-300">
     {children}
   </button>
 );
-
 const Amenity = ({ icon: Icon, label }) => (
   <div className="flex flex-col items-center gap-3 group">
     <div className="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-[#d99a58]/50 group-hover:bg-[#d99a58]/10 transition-all duration-300">
@@ -47,8 +43,22 @@ const Amenity = ({ icon: Icon, label }) => (
     <p className="text-[10px] uppercase tracking-[3px] text-white font-bold">{label}</p>
   </div>
 );
-
 export default function Contact() {
+  const [form, setForm] = React.useState({ name: "", email: "", phone: "", subject: "", checkIn: "", checkOut: "", message: "" });
+  const set = (k, v) => setForm(p => ({ ...p, [k]: v }));
+  const handleSend = () => {
+    const msg = [
+      `📩 *Contact – Moon Star Hotel*`,
+      `👤 *Name:* ${form.name}`,
+      `📧 *Email:* ${form.email}`,
+      form.phone ? `📞 *Phone:* ${form.phone}` : "",
+      `📌 *Subject:* ${form.subject}`,
+      form.checkIn ? `📅 *Check-in:* ${form.checkIn}` : "",
+      form.checkOut ? `📅 *Check-out:* ${form.checkOut}` : "",
+      form.message ? `💬 *Message:* ${form.message}` : "",
+    ].filter(Boolean).join("\n");
+    window.open(`https://wa.me/+9779863318572?text=${encodeURIComponent(msg)}`, "_blank");
+  };
   return (
     <main className="min-h-screen bg-[#300202] text-white overflow-hidden">
       <style>{`
@@ -56,9 +66,8 @@ export default function Contact() {
         .float { animation: float 6s ease-in-out infinite; }
         .float-d { animation: float 6s ease-in-out infinite 2.5s; }
       `}</style>
-
       {/* ── CONTACT + FORM ── */}
-      <section className="relative px-6 md:px-16 lg:px-24 py-20 bg-[#300202]">
+      <section className="relative px-6 md:px-16 lg:px-24 pb-20 pt-36 md:pt-40 bg-[#300202]">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-[#d99a58]/5 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-[1250px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-14">
@@ -73,16 +82,14 @@ export default function Contact() {
               Get In <span className="text-[#d99a58]">Touch</span>
             </h2>
             <p className="text-white text-sm leading-7 mb-10">
-              We are always ready to welcome you. Reach out for reservations, private events, or any questions — our concierge team is here around the clock.
+              We are always ready to welcome you. Reach out for reservations, private events, or any questions our concierge team is here around the clock.
             </p>
-
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10">
               <InfoCard icon={Map} label="Address">P97F+946 pahelo pul, Gokarneshwor 44600<br />Kathmandu Nepal</InfoCard>
               <InfoCard icon={Phone} label="Phone">+9779863318572<br />+9779863318572</InfoCard>
-              <InfoCard icon={Mail} label="Email">reservation@omhotel.com<br />bookings@omhotel.com</InfoCard>
+              <InfoCard icon={Mail} label="Email">reservation@moonstar.com<br />bookings@moonstar.com</InfoCard>
               <InfoCard icon={Clock3} label="Hours">Check-in: 2:00 PM<br />Check-out: 12:00 PM</InfoCard>
             </div>
-
             {/* photo strip */}
             <div className="grid grid-cols-3 gap-2 mb-10 rounded-xl overflow-hidden">
               {[...Array(3)].map((_, i) => (
@@ -92,7 +99,6 @@ export default function Contact() {
                 </div>
               ))}
             </div>
-
             <div className="border-t border-white/8 pt-7 mt-auto">
               <p className="text-[10px] tracking-[5px] uppercase font-bold text-white/40 mb-5">Follow Us</p>
               <div className="flex gap-3">
@@ -103,54 +109,52 @@ export default function Contact() {
               </div>
             </div>
           </div>
-
           {/* RIGHT FORM */}
           <div className="relative">
             <div className="absolute -inset-1 bg-gradient-to-br from-[#d99a58]/20 via-transparent to-[#d99a58]/10 rounded-2xl blur-xl pointer-events-none" />
             <div className="relative bg-white/[0.03] border border-white/10 rounded-2xl p-8 md:p-10">
               <h2 className="text-4xl md:text-5xl font-black mb-2">Your <span className="text-[#d99a58]">Details</span></h2>
               <p className="text-white/35 text-sm mb-8">Let us know how to get back to you.</p>
-
-              <form className="space-y-5">
+              <form className="space-y-5" onSubmit={e => { e.preventDefault(); handleSend(); }}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div>
                     <label className="block text-[10px] uppercase tracking-[5px] font-bold text-white/40 mb-2">Name <span className="text-[#d99a58]">*</span></label>
-                    <input type="text" placeholder="John Doe" className={inputCls} />
+                    <input type="text" placeholder="John Doe" className={inputCls} value={form.name} onChange={e => set("name", e.target.value)} required />
                   </div>
                   <div>
                     <label className="block text-[10px] uppercase tracking-[5px] font-bold text-white/40 mb-2">Email <span className="text-[#d99a58]">*</span></label>
-                    <input type="email" placeholder="email@example.com" className={inputCls} />
+                    <input type="email" placeholder="email@example.com" className={inputCls} value={form.email} onChange={e => set("email", e.target.value)} required />
                   </div>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div>
                     <label className="block text-[10px] uppercase tracking-[5px] font-bold text-white/40 mb-2">Phone</label>
-                    <input type="tel" placeholder="+62 000 0000" className={inputCls} />
+                    <input type="tel" placeholder="+977 000 0000" className={inputCls} value={form.phone} onChange={e => set("phone", e.target.value)} />
                   </div>
                   <div>
                     <label className="block text-[10px] uppercase tracking-[5px] font-bold text-white/40 mb-2">Subject <span className="text-[#d99a58]">*</span></label>
-                    <input type="text" placeholder="How can we help?" className={inputCls} />
+                    <input type="text" placeholder="How can we help?" className={inputCls} value={form.subject} onChange={e => set("subject", e.target.value)} required />
                   </div>
                 </div>
                 <div>
                   <label className="block text-[10px] uppercase tracking-[5px] font-bold text-white/40 mb-2">Check-in / Check-out</label>
                   <div className="grid grid-cols-2 gap-5">
-                    <input type="date" className={inputCls + " text-white"} />
-                    <input type="date" className={inputCls + " text-white"} />
+                    <input type="date" className={inputCls + " text-white"} value={form.checkIn} onChange={e => set("checkIn", e.target.value)} />
+                    <input type="date" className={inputCls + " text-white"} value={form.checkOut} onChange={e => set("checkOut", e.target.value)} />
                   </div>
                 </div>
                 <div>
                   <label className="block text-[10px] uppercase tracking-[5px] font-bold text-white/40 mb-2">Message <span className="text-[#d99a58]">*</span></label>
                   <textarea placeholder="Write your message here..." rows="4"
-                    className="w-full bg-white/5 border border-white/10 px-5 py-4 text-sm outline-none text-white placeholder:text-white rounded-lg focus:border-[#d99a58] transition-all duration-300 resize-none" />
+                    className="w-full bg-white/5 border border-white/10 px-5 py-4 text-sm outline-none text-white placeholder:text-white rounded-lg focus:border-[#d99a58] transition-all duration-300 resize-none"
+                    value={form.message} onChange={e => set("message", e.target.value)} required />
                 </div>
-                <button type="button"
+                <button type="submit"
                   className="group relative w-full h-14 bg-[#d99a58] hover:bg-[#c88745] transition-all duration-300 text-[#1a0f08] text-[11px] uppercase tracking-[4px] font-black rounded-lg overflow-hidden">
-                  <span className="relative z-10">Send Message</span>
+                  <span className="relative z-10">Send via WhatsApp</span>
                   <div className="absolute inset-0 bg-gradient-to-r from-[#c88745] to-[#e8aa68] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </button>
               </form>
-
               {/* trust badges */}
               <div className="flex items-center justify-center gap-6 mt-8 pt-7 border-t border-white/8">
                 {["🔒 Secure", "✓ Instant Reply", "★ 5-Star Service"].map(t => (
@@ -161,8 +165,6 @@ export default function Contact() {
           </div>
         </div>
       </section>
-
-
       {/* ── MAP + LOCATION INFO ── */}
       <section className="px-6 md:px-16 lg:px-24 py-20 bg-[#300202]">
         <div className="max-w-[1250px] mx-auto">
@@ -173,13 +175,11 @@ export default function Contact() {
           <h2 className="text-4xl md:text-5xl font-black mb-10">
             Our <span className="text-[#d99a58]">Location</span>
           </h2>
-
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* map embed */}
             <div className="lg:col-span-2 rounded-2xl overflow-hidden border border-white/10 h-[420px] relative">
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7064.25043137189!2d85.37019747379382!3d27.713419925226678!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb1b0076d16fc1%3A0x4fd5a7a17bd62586!2sHotel%20Moon%20Star!5e0!3m2!1sen!2snp!4v1781815725699!5m2!1sen!2snp"
-                width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
                 width="100%" height="100%" style={{ border: 0, filter: "invert(90%) hue-rotate(180deg) saturate(0.7)" }}
                 allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade"
                 title="Moon Star Location"
@@ -190,7 +190,7 @@ export default function Contact() {
               <div className="bg-white/[0.04] border border-white/10 rounded-xl p-6 flex-1">
                 <p className="text-[10px] uppercase tracking-[4px] text-[#d99a58] font-bold mb-3">Getting Here</p>
                 <ul className="space-y-3 text-sm text-white leading-6">
-                  <li className="flex gap-3"><span className="text-[#d99a58] shrink-0">✈</span> 45 min from Ngurah Rai Airport</li>
+                  <li className="flex gap-3"><span className="text-[#d99a58] shrink-0">✈</span> 20 min from Tribhuvan International Airport</li>
                   <li className="flex gap-3"><span className="text-[#d99a58] shrink-0">🚗</span> Free valet parking on-site</li>
                   <li className="flex gap-3"><span className="text-[#d99a58] shrink-0">🛺</span> Shuttle service available</li>
                   <li className="flex gap-3"><span className="text-[#d99a58] shrink-0">📍</span> P97F+946 pahelo pul, Gokarneshwor 44600</li>

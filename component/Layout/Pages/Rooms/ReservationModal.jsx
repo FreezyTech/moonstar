@@ -1,11 +1,8 @@
 "use client";
-
 import { useState } from "react";
 import { X } from "lucide-react";
-
 const dayPrices = { "101": 3000, "102": 2200, "103": 4500, "104": 5200 };
 const nightPrices = { "201": 5000, "202": 8000, "203": 6500, "204": 12000 };
-
 export default function ReservationModal({ room, onClose }) {
   const [form, setForm] = useState({
     name: "",
@@ -16,10 +13,8 @@ export default function ReservationModal({ room, onClose }) {
     checkIn: "",
     checkOut: "",
   });
-
   const priceMap = form.stayType === "day" ? dayPrices : nightPrices;
   const prices = Object.entries(priceMap);
-
   const nights =
     form.checkIn && form.checkOut
       ? Math.max(
@@ -30,12 +25,9 @@ export default function ReservationModal({ room, onClose }) {
           )
         )
       : 0;
-
   const perNight = room ? room.price : 0;
   const total = nights * perNight;
-
   const set = (k, v) => setForm((p) => ({ ...p, [k]: v }));
-
   const handleSend = () => {
     const msg = [
       `🏨 *Reservation Request – Moon Star Hotel*`,
@@ -55,19 +47,15 @@ export default function ReservationModal({ room, onClose }) {
       .join("\n");
 
     window.open(
-      `https://wa.me/9779865382699?text=${encodeURIComponent(msg)}`,
+      `https://wa.me/+9779863318572?text=${encodeURIComponent(msg)}`,
       "_blank"
     );
   };
-
   const inputCls =
     "w-full rounded-lg bg-[#1a0000] border border-[rgba(200,147,34,.3)] px-3 py-2.5 text-[13px] text-white placeholder-[#555] focus:outline-none focus:border-[#f4c040] transition";
-
   const selectCls =
     "w-full rounded-lg bg-[#1a0000] border border-[rgba(200,147,34,.3)] px-3 py-2.5 text-[13px] text-white focus:outline-none focus:border-[#f4c040] transition";
-
   const labelCls = "text-[10px] uppercase tracking-[2px] text-[#c89322] mb-1 block";
-
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
@@ -88,7 +76,6 @@ export default function ReservationModal({ room, onClose }) {
         >
           <X size={18} />
         </button>
-
         {/* Header */}
         <div className="mb-5 text-center">
           <p className="text-[10px] uppercase tracking-[4px] text-[#c89322]">
@@ -109,7 +96,6 @@ export default function ReservationModal({ room, onClose }) {
             <p className="mt-1 text-[11px] text-[#c89322]">{room.title}</p>
           )}
         </div>
-
         <div className="flex flex-col gap-4">
           {/* Full Name */}
           <div>
@@ -121,7 +107,6 @@ export default function ReservationModal({ room, onClose }) {
               onChange={(e) => set("name", e.target.value)}
             />
           </div>
-
           {/* Email */}
           <div>
             <label className={labelCls}>Email</label>
@@ -133,7 +118,6 @@ export default function ReservationModal({ room, onClose }) {
               onChange={(e) => set("email", e.target.value)}
             />
           </div>
-
           {/* Phone */}
           <div>
             <label className={labelCls}>Phone Number</label>
@@ -145,7 +129,6 @@ export default function ReservationModal({ room, onClose }) {
               onChange={(e) => set("phone", e.target.value)}
             />
           </div>
-
           {/* Stay Type + AC Type */}
           <div className="grid grid-cols-2 gap-3">
             <div>
@@ -171,7 +154,6 @@ export default function ReservationModal({ room, onClose }) {
               </select>
             </div>
           </div>
-
           {/* Price Reference */}
           <div
             className="rounded-lg p-3"
@@ -191,7 +173,6 @@ export default function ReservationModal({ room, onClose }) {
               ))}
             </div>
           </div>
-
           {/* Check-in / Check-out */}
           <div className="grid grid-cols-2 gap-3">
             <div>
@@ -215,7 +196,6 @@ export default function ReservationModal({ room, onClose }) {
               />
             </div>
           </div>
-
           {/* Total */}
           {nights > 0 && (
             <div
@@ -234,7 +214,6 @@ export default function ReservationModal({ room, onClose }) {
               </span>
             </div>
           )}
-
           {/* Send via WhatsApp */}
           <button
             onClick={handleSend}

@@ -1,9 +1,14 @@
 "use client";
 import React, { useState, useEffect } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { ArrowRight, Play } from "lucide-react";
-import Navbar from "../../Navbar/Navbar";
-import ReservationModal from "../Rooms/ReservationModal";
+import { ArrowRight } from "lucide-react";
+import Image from "next/image";
+
+const ReservationModal = dynamic(() => import("../Rooms/ReservationModal"), {
+  ssr: false,
+  loading: () => null,
+});
 
 const slides = [
   {
@@ -91,15 +96,13 @@ export default function Hero() {
       <div
         className="absolute inset-0 bg-cover bg-center"
         style={{
-          backgroundImage: "url('/images/home/hero/bg.jpg')",
+          backgroundImage: "url('/home/1.jpeg')",
         }}
       />
 
       {/* Overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/95 via-black/85 to-black/90 lg:bg-gradient-to-r lg:from-black/95 lg:via-black/80 lg:to-black/45" />
       <div className="absolute inset-0 bg-black/25" />
-
-      <Navbar />
 
       <main className="relative z-10 flex min-h-screen items-center px-4 pb-10 pt-24 sm:px-6 sm:pt-28 lg:px-12 lg:pb-16 lg:pt-20 xl:px-16">
         <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-8 xl:gap-12">
@@ -162,10 +165,13 @@ export default function Hero() {
                 className="absolute left-1/2 top-10 h-[240px] w-[240px] -translate-x-1/2 overflow-hidden rounded-[28px] border-[4px] border-[#d6aa55] bg-white shadow-2xl transition-opacity duration-500 sm:top-12 sm:h-[315px] sm:w-[315px] sm:rounded-[34px] md:h-[360px] md:w-[360px] lg:left-[90px] lg:top-[70px] lg:h-[430px] lg:w-[365px] lg:translate-x-0 lg:rounded-[38px] xl:left-[100px] xl:h-[465px] xl:w-[405px]"
                 style={{ opacity: fade ? 1 : 0 }}
               >
-                <img
+                <Image
                   src={slide.bigImg}
                   alt={slide.bigAlt}
-                  className="h-full w-full object-cover"
+                  fill
+                  priority
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 360px, 465px"
                 />
               </div>
 
@@ -174,10 +180,12 @@ export default function Hero() {
                 className="absolute right-3 top-2 z-20 h-[92px] w-[92px] overflow-hidden rounded-[20px] border-[3px] border-white bg-white shadow-2xl transition-opacity duration-500 sm:right-6 sm:top-5 sm:h-[125px] sm:w-[125px] sm:rounded-[24px] md:h-[145px] md:w-[145px] lg:right-2 lg:top-[45px] lg:h-[170px] lg:w-[170px] xl:right-0 xl:h-[185px] xl:w-[185px]"
                 style={{ opacity: fade ? 1 : 0 }}
               >
-                <img
+                <Image
                   src={slide.topImg}
                   alt={slide.topAlt}
-                  className="h-full w-full object-cover"
+                  fill
+                  className="object-cover"
+                  sizes="185px"
                 />
               </div>
 
@@ -186,10 +194,12 @@ export default function Hero() {
                 className="absolute bottom-3 left-3 z-20 h-[92px] w-[92px] overflow-hidden rounded-[20px] border-[3px] border-[#d6aa55] bg-white shadow-2xl transition-opacity duration-500 sm:bottom-5 sm:left-6 sm:h-[125px] sm:w-[125px] sm:rounded-[24px] md:h-[145px] md:w-[145px] lg:bottom-[45px] lg:left-5 lg:h-[170px] lg:w-[170px] xl:h-[185px] xl:w-[185px]"
                 style={{ opacity: fade ? 1 : 0 }}
               >
-                <img
+                <Image
                   src={slide.botImg}
                   alt={slide.botAlt}
-                  className="h-full w-full object-cover"
+                  fill
+                  className="object-cover"
+                  sizes="185px"
                 />
               </div>
 

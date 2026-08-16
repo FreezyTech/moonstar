@@ -1,13 +1,19 @@
-import React from 'react'
+import React, { lazy, Suspense } from 'react'
 import Hero from './Hero'
-import AboutSection from './AboutSection'
-import Room from './Room'
+
+const Room = lazy(() => import('./Room'))
+const AboutSection = lazy(() => import('./AboutSection'))
+
 const Home = () => {
   return (
     <div>
-      <Hero/>
-      <Room/>
-      <AboutSection/>
+      <Hero />
+      <Suspense fallback={null}>
+        <Room />
+      </Suspense>
+      <Suspense fallback={null}>
+        <AboutSection />
+      </Suspense>
     </div>
   )
 }

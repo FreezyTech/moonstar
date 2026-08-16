@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import {
   Crown,
   User,
@@ -32,7 +33,7 @@ const rooms = [
     type: "room",
     title: " Non Air Conditioner Room",
     subtitle: "Ultimate Luxury",
-    price: 8000,
+    price: 4500,
     size: "68 m²",
     capacity: "2 Guests",
     image:"/photo/2.jpeg",
@@ -44,13 +45,13 @@ const rooms = [
     type: "room",
     title: "Air Conditioner Room",
     subtitle: "Smart & Stylish",
-    price: 4000,
+    price: 2500,
     size: "24 m²",
     capacity: "1 Guest",
     image:"/photo/3.jpeg",
     icon: User,
     badge: "Best Value",
-    amenities: [BedDouble, Wifi, Coffee, Tv, Wind],
+    amenities: [BedDouble, Wifi, Coffee, Tv],
   },
   {
     type: "photoFrame",
@@ -179,10 +180,12 @@ export default function RoomsSuites() {
 
                 {/* Image */}
                 <div className="relative h-[150px] overflow-hidden">
-                  <img
+                  <Image
                     src={room.image}
                     alt={room.title}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
                   />
 
                   <div className="absolute inset-0 bg-gradient-to-t from-[#200000] via-[#20000066] to-transparent" />
@@ -419,10 +422,12 @@ function FramePhoto({ src, className }) {
         sm:h-[88px] sm:w-[132px]
       `}
     >
-      <img
+      <Image
         src={src}
         alt="Luxury hotel frame"
-        className="h-full w-full rounded-[13px] object-cover"
+        fill
+        className="rounded-[13px] object-cover"
+        sizes="132px"
       />
     </div>
   );

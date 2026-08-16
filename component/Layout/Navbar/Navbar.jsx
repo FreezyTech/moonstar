@@ -1,9 +1,15 @@
 "use client";
 
 import React from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
+import Image from "next/image";
 import { Menu, X } from "lucide-react";
-import ReservationModal from "../Pages/Rooms/ReservationModal";
+
+const ReservationModal = dynamic(() => import("../Pages/Rooms/ReservationModal"), {
+  ssr: false,
+  loading: () => null,
+});
 
 export default function Navbar() {
   const [open, setOpen] = React.useState(false);
@@ -22,9 +28,7 @@ export default function Navbar() {
       <nav className="flex items-center justify-between">
         {/* Logo */}
         <div className="flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#d6aa55] bg-black/40 text-xl font-bold text-[#d6aa55] backdrop-blur">
-            MS
-          </div>
+          <Image src="/images/logo/logo.png" alt="Moon Star Logo" width={90} height={90} className="object-contain" />
           <div>
             <h1 className="font-serif text-2xl font-semibold tracking-[0.15em] text-white">
               MOON STAR

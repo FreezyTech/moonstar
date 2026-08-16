@@ -1,8 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import ReservationModal from "./ReservationModal";
+
+const ReservationModal = dynamic(() => import("./ReservationModal"), {
+  ssr: false,
+  loading: () => null,
+});
 import {
   Crown,
   User,
@@ -112,7 +117,7 @@ export default function RoomsSuites() {
   const nightRooms = filtered.filter((r) => r.category === "night");
 
   return (
-    <section className="relative min-h-screen overflow-hidden bg-[#0e0000] px-5 py-16 md:px-10 lg:px-14">
+    <section className="relative min-h-screen overflow-hidden bg-[#0e0000] px-5 pb-16 pt-28 md:px-10 md:pt-32 lg:px-14">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_120%_80%_at_50%_0%,#5a0505_0%,#1a0000_55%,#080000_100%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_80%_90%,rgba(180,110,10,.18)_0%,transparent_70%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_40%_at_20%_10%,rgba(180,110,10,.12)_0%,transparent_70%)]" />
@@ -127,9 +132,7 @@ export default function RoomsSuites() {
       <div className="relative z-10 mx-auto max-w-[1840px]">
         {/* Header */}
         <div className="mb-14 text-center">
-          <p className="mb-3 font-sans text-[11px] uppercase tracking-[6px] text-[#c89322]">
-            ✦ Day & Night Accommodations ✦
-          </p>
+         
           <h1
             className="font-serif text-[44px] font-black uppercase leading-none tracking-[3px] md:text-[66px] lg:text-[82px]"
             style={{

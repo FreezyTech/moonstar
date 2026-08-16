@@ -58,12 +58,12 @@ const values = [
 
 export default function About() {
   return (
-    <div className="bg-[#4d0404] text-gray-800">
+    <div className="bg-[#320202] text-gray-800">
       {/* Hero */}
 
 
       {/* Story */}
-      <section className="mx-auto max-w-7xl px-6 py-20 md:px-12 lg:flex lg:items-center lg:gap-16">
+      <section className="mx-auto max-w-7xl px-6 pb-20 pt-36 md:px-12 md:pt-40 lg:flex lg:items-center lg:gap-16">
         <div className="lg:w-1/2">
           <p className="text-xs tracking-[0.3em] text-[#d6aa55] uppercase">
             Since 2009
@@ -141,7 +141,7 @@ export default function About() {
           {values.map((v, i) => (
             <div
               key={v.title}
-              className="group rounded-2xl border border-[#e8d5b0] bg-[#4d0404] p-8 shadow-sm transition hover:shadow-xl hover:-translate-y-1"
+              className="group rounded-2xl border border-[#e8d5b0] bg-[#320202] p-8 shadow-sm transition hover:shadow-xl hover:-translate-y-1"
             >
               <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#8b0000] font-serif text-lg font-bold text-[#f2c14e]">
                 {i + 1}

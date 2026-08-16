@@ -1,12 +1,7 @@
 import About from '@/component/Layout/Pages/About/About'
-import React from 'react'
 
-const page = () => {
-  return (
-    <div>
-      <About/>
-    </div>
-  )
+export const metadata = { title: "About Us – Moon Star Luxury Stay" };
+
+export default function AboutPage() {
+  return <About />;
 }
-
-export default page

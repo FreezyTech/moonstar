@@ -538,25 +538,25 @@ title: "Fish Items",
 ];
 export default function Dining() {
   return (
-    <div className="bg-[#050505] text-white">
+    <div className="bg-[#320202] text-white">
       {/* MENU SECTION */}
       <section
-        className="py-16 px-4"
+        className="pt-28 pb-10 px-3 sm:pt-32 sm:pb-16 sm:px-4"
         style={{
           backgroundImage: "url('/images/wood-bg.jpg')",
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
       >
-        <h2 className="text-center text-4xl md:text-5xl font-serif mb-12">
+        <h2 className="text-center text-3xl sm:text-4xl md:text-5xl font-serif mb-8 sm:mb-12">
           Our Menu
         </h2>
 
-        <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8">
           {sections.map((section, index) => (
             <div
               key={index}
-              className="group relative flex flex-col rounded-2xl overflow-hidden border border-[#c58a57]/20 bg-[#0e0e0e] shadow-xl hover:shadow-[0_0_30px_rgba(197,138,87,0.25)] transition-shadow duration-500"
+              className="group relative flex flex-col rounded-2xl overflow-hidden border border-[#c58a57]/20 bg-[#1a0101] shadow-xl hover:shadow-[0_0_30px_rgba(197,138,87,0.25)] transition-shadow duration-500"
             >
               {/* IMAGE */}
               <div className="relative w-full aspect-[4/3] overflow-hidden">
@@ -580,7 +580,7 @@ export default function Dining() {
 
               {/* MENU ITEMS */}
               <div className="flex-1 flex flex-col p-4">
-                <div className="flex-1 max-h-[260px] overflow-y-auto pr-1 space-y-1 custom-scroll">
+                <div className="flex-1 max-h-[220px] sm:max-h-[260px] overflow-y-auto pr-1 space-y-1 custom-scroll">
                   {section.items.map((item, i) => (
                     <div
                       key={i}
